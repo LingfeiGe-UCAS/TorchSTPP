@@ -14,6 +14,8 @@ and three-dimensional finite sources. Fitted results support analysis of backgro
 seismicity, event-to-event triggering probabilities, and spatial variations in
 aftershock productivity within large-earthquake source regions.
 
+[Run the paper examples](examples/paper/README.md) with the Noto and QTM inputs, fitted parameters, and figure data.
+
 ## Main features
 
 - **Extensible model interfaces** for parameters, background rates, pairwise

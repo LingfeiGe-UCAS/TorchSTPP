@@ -1,0 +1,15 @@
+panel,implementation,model,processors,processor_type,time_seconds,timing_scope,checkpoint_blocks,checkpoint_patches,function_evaluations,run
+a,Fortran MPI,3D point source,32,CPU core,1924.81,real wall-clock time,,,,historical CPU reference
+a,Fortran MPI,3D point source,64,CPU core,1196.33,real wall-clock time,,,,historical CPU reference
+a,Fortran MPI,3D point source,96,CPU core,844.08,real wall-clock time,,,,historical CPU reference
+b,Fortran MPI,3D finite source,32,CPU core,27891.09,real wall-clock time around full mpiexec command,,,,timing_finite_32cores.txt
+b,Fortran MPI,3D finite source,64,CPU core,25794.94,real wall-clock time around full mpiexec command,,,,timing_finite_64cores.txt
+b,Fortran MPI,3D finite source,96,CPU core,24968.49,real wall-clock time around full mpiexec command,,,,timing_finite_96cores.txt
+a,TorchSTPP,3D point source,1,A800 GPU,349.51678921096027,CUDA-synchronized fit; post-fit analysis/output excluded,True,False,483,point_scaling_w1
+a,TorchSTPP,3D point source,2,A800 GPU,195.43328804895282,CUDA-synchronized fit; post-fit analysis/output excluded,True,False,504,point_scaling_w2
+a,TorchSTPP,3D point source,3,A800 GPU,137.89640841633081,CUDA-synchronized fit; post-fit analysis/output excluded,True,False,490,point_scaling_w3
+a,TorchSTPP,3D point source,4,A800 GPU,114.33779853209853,CUDA-synchronized fit; post-fit analysis/output excluded,True,False,494,point_scaling_w4
+b,TorchSTPP,3D finite source,1,A800 GPU,1192.5576556716114,CUDA-synchronized fit; post-fit analysis/output excluded,True,True,548,finite_scaling_w1
+b,TorchSTPP,3D finite source,2,A800 GPU,808.7511140424758,CUDA-synchronized fit; post-fit analysis/output excluded,True,True,571,finite_scaling_w2
+b,TorchSTPP,3D finite source,3,A800 GPU,583.254992781207,CUDA-synchronized fit; post-fit analysis/output excluded,True,True,550,finite_scaling_w3
+b,TorchSTPP,3D finite source,4,A800 GPU,515.8319589905441,CUDA-synchronized fit; post-fit analysis/output excluded,True,True,553,finite_scaling_w4

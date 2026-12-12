@@ -1,0 +1,170 @@
+[runtime]
+device = "cuda:0"
+dtype = "float64"
+
+[catalog]
+path = "../data/qtm3d_relocated_n001000.csv"
+columns_preset = "geographic_earthquake"
+event_id_column = "event_id"
+completeness_magnitude = 3.25
+time_unit = "day"
+distance_unit = "degree"
+coordinate_system = "EPSG:4326"
+depth_unit = "km"
+depth_positive = "down"
+sort_by_time = true
+
+[catalog.duplicates]
+time_policy = "keep"
+position_policy = "keep"
+depth_policy = "keep"
+warn = true
+
+[catalog.depth_filter]
+minimum = 0.0
+maximum = 50.0
+include_minimum = true
+include_maximum = false
+
+[projection]
+method = "legacy_local_approx"
+source_crs = "EPSG:4326"
+reference_latitude = 34.54325
+
+[domain]
+time_zero = 0.0
+time_start = 0.0
+time_end = 3653.0
+include_start = true
+include_end = true
+bbox = [-121.953, 31.86317, -114.026, 37.22333]
+
+[model]
+type = "etas3d"
+maximum_depth = 50.0
+depth_boundary_offset = 0.5
+depth_reference_magnitude_offset = 1.0
+
+[model.integration]
+type = "polygon"
+subdivisions = 1001
+source_chunk_size = 512
+
+[model.parameters]
+
+[model.parameters.mu]
+value = 0.068136
+transform = "centered_log"
+lower_bound = 0.0
+
+[model.parameters.amplitude]
+value = 0.38721
+transform = "centered_log"
+lower_bound = 0.0
+
+[model.parameters.c]
+value = 0.15163
+transform = "centered_log"
+lower_bound = 0.0
+
+[model.parameters.alpha]
+value = 1.2628
+transform = "centered_log"
+lower_bound = 0.0
+
+[model.parameters.p]
+value = 1.2941
+transform = "centered_log"
+lower_bound = 1.0
+
+[model.parameters.d]
+value = 0.00011933
+transform = "centered_log"
+lower_bound = 0.0
+
+[model.parameters.q]
+value = 1.9169
+transform = "centered_log"
+lower_bound = 1.0
+
+[model.parameters.gamma]
+value = 0.47143
+transform = "centered_log"
+lower_bound = 0.0
+
+[model.parameters.eta]
+value = 201.39
+transform = "centered_log"
+lower_bound = 0.0
+
+[model.parameters.delta]
+value = 0.5005
+transform = "centered_log"
+lower_bound = 0.0
+
+[background]
+depth_concentration = 100.0
+target_chunk_size = 512
+source_chunk_size = 2048
+
+[background.bandwidth]
+method = "knn"
+neighbors = 3
+minimum = 0.02
+target_chunk_size = 512
+source_chunk_size = 2048
+
+[background.state]
+initial_probability = 1.0
+duration = "observation"
+
+[background.integration]
+type = "polygon"
+subdivisions = 1001
+source_chunk_size = 2048
+
+[likelihood]
+type = "exact"
+target_chunk_size = 4000
+source_chunk_size = 4000
+checkpoint_blocks = true
+
+[inference]
+type = "fortran_em_lbfgs"
+
+[inference.em]
+outer_iterations = 11
+e_steps_per_outer = 11
+decrease_e_steps = true
+minimum_e_steps = 1
+
+[inference.lbfgs]
+lr = 0.05
+max_iter = 20
+history_size = 50
+line_search = "strong_wolfe"
+max_iter_schedule = [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 120]
+max_eval_schedule = [25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 150]
+retain_history_across_outer_iterations = true
+
+[inference.convergence]
+background_tolerance = 1e-07
+parameter_tolerance = 1e-07
+
+[inference.monitor]
+print_parameters = true
+stop_on_degenerate = true
+boundary_tolerance = 1e-12
+maximum_absolute_value = 100000000.0
+print_every = 1
+
+[output]
+enabled = true
+directory = "../output/E5_qtm3d_relocated_n001000"
+
+[relations]
+enabled = false
+directory = "relations"
+probability_threshold = 0.0001
+target_chunk_size = 2000
+source_chunk_size = 4000

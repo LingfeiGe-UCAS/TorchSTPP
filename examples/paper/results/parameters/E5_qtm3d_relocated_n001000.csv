@@ -1,0 +1,11 @@
+name,value,initial_value,trainable,lower_bound,upper_bound,transform
+mu,1.0028009081764608,0.068136,True,0.0,,centered_log
+amplitude,0.4301838410140211,0.38721,True,0.0,,centered_log
+alpha,0.9977048313460094,1.2628,True,0.0,,centered_log
+c,0.009518089203133441,0.15163,True,0.0,,centered_log
+p,1.144424515795726,1.2941,True,1.0,,centered_log
+d,7.942325870927117e-06,0.00011933,True,0.0,,centered_log
+q,1.5778514233497325,1.9169,True,1.0,,centered_log
+gamma,0.7877748048642478,0.47143,True,0.0,,centered_log
+eta,664.0627767101296,201.39,True,0.0,,centered_log
+delta,1.2641933400054572,0.5005,True,0.0,,centered_log

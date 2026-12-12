@@ -42,8 +42,8 @@ or CUDA environment using the [official PyTorch installation instructions](https
 Clone the repository and install the package from its root directory.
 
 ```bash
-git clone https://github.com/LingfeiGe-UCAS/TorchSpaceTimePointProcess.git
-cd TorchSpaceTimePointProcess
+git clone https://github.com/LingfeiGe-UCAS/TorchSTPP.git
+cd TorchSTPP
 python -m pip install -e .
 ```
 
@@ -177,7 +177,7 @@ PyTorch framework for scalable earthquake point-process modelling*.
 
 ```text
 TorchSTPP
-https://github.com/LingfeiGe-UCAS/TorchSpaceTimePointProcess
+https://github.com/LingfeiGe-UCAS/TorchSTPP
 ```
 
 TorchSTPP is distributed under the [Apache License 2.0](LICENSE).
